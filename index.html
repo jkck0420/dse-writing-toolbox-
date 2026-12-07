@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古今中外・議論文立體例證百寶箱｜DSE 中文卷二自學庫</title>
+  <style>
+    :root {
+      --bg-paper: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EFE6;
+      --bg-ink-soft: #EFEAE0;
+      --text-main: #2C2A29;
+      --text-muted: #5E5852;
+      --text-light: #8A8178;
+      --border-paper: #E2D9C8;
+      --border-strong: #CBBFA8;
+
+      --ancient: #A63429;
+      --ancient-bg: #FDF3F2;
+      --ancient-border: #E8C4C0;
+
+      --modern: #2B4C7E;
+      --modern-bg: #F1F5FA;
+      --modern-border: #C3D3EA;
+
+      --global: #2F5D50;
+      --global-gold: #B8860B;
+      --global-bg: #F1F7F5;
+      --global-border: #C1DCD4;
+
+      --success: #2E6F40;
+      --success-bg: #EDF7F0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF0F0;
+
+      --font-serif: "Songti TC", "PMingLiU", "Noto Serif CJK TC", Georgia, serif;
+      --font-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --shadow-sm: 0 2px 8px rgba(44, 42, 41, 0.05);
+      --shadow-md: 0 6px 20px rgba(44, 42, 41, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(184, 134, 11, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(243, 239, 230, 0.3) 100%);
+      background-size: 24px 24px, 100% 100%;
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* 頂部博物館導覽列 */
+    .topbar {
+      background: rgba(250, 247, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--ancient);
+      color: #FAF7F0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .issue-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .issue-select:focus {
+      border-color: var(--modern);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 32px 7px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+      width: 210px;
+      outline: none;
+      transition: border-color 0.2s, width 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--modern);
+      width: 240px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 5px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    /* 延伸主題標籤篩選列 */
+    .tag-filter-section {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tag-filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .tag-filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      background: var(--bg-ink-soft);
+    }
+
+    .filter-chip.active {
+      background: var(--text-main);
+      color: #FAF7F0;
+      border-color: var(--text-main);
+    }
+
+    /* 跨期檢索結果面板 */
+    .search-results-panel {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .search-results-panel.visible {
+      display: block;
+    }
+
+    .search-results-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-paper);
+    }
+
+    .search-results-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-ink-soft);
+    }
+
+    .search-hit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .search-hit-card {
+      border: 1px solid var(--border-paper);
+      border-left-width: 4px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+    }
+
+    .search-hit-card[data-dim="ancient"] { border-left-color: var(--ancient); }
+    .search-hit-card[data-dim="modern"] { border-left-color: var(--modern); }
+    .search-hit-card[data-dim="global"] { border-left-color: var(--global); }
+
+    .search-hit-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-hit-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .search-hit-summary {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    /* 本週主題破題區 */
+    .hero-card {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--ancient) 0%, var(--modern) 50%, var(--global) 100%);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .issue-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .dse-level-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .hero-lead {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .angles-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .angles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .angle-item {
+      border: 1px solid var(--border-paper);
+      border-radius: 10px;
+      background: var(--bg-paper);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .angle-item.dialectic {
+      border-color: #D9C398;
+      background: #FCF9F0;
+    }
+
+    .angle-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .angle-btn-label {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .angle-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      background: var(--bg-ink-soft);
+      color: var(--text-muted);
+    }
+
+    .angle-item.dialectic .angle-badge {
+      background: #EFE2C4;
+      color: #7A5908;
+    }
+
+    .angle-chevron {
+      font-size: 12px;
+      color: var(--text-light);
+      transition: transform 0.2s;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .angle-item.open .angle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .angle-body {
+      display: none;
+      padding: 0 14px 13px 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-paper);
+      padding-top: 10px;
+    }
+
+    .angle-item.open .angle-body {
+      display: block;
+    }
+
+    /* 時空維度分頁 Tabs */
+    .section-header {
+      margin-top: 28px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-era {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tab-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .tab-person {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .tab-btn[data-dim="ancient"] .tab-era { color: var(--ancient); }
+    .tab-btn[data-dim="modern"] .tab-era { color: var(--modern); }
+    .tab-btn[data-dim="global"] .tab-era { color: var(--global); }
+
+    .tab-btn.active[data-dim="ancient"] {
+      background: var(--ancient-bg);
+      border-color: var(--ancient);
+      box-shadow: 0 4px 14px rgba(166, 52, 41, 0.12);
+    }
+    .tab-btn.active[data-dim="modern"] {
+      background: var(--modern-bg);
+      border-color: var(--modern);
+      box-shadow: 0 4px 14px rgba(43, 76, 126, 0.12);
+    }
+    .tab-btn.active[data-dim="global"] {
+      background: var(--global-bg);
+      border-color: var(--global);
+      box-shadow: 0 4px 14px rgba(47, 93, 80, 0.12);
+    }
+
+    /* 例證主卡片與思考翻牌 */
+    .example-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--ancient);
+    }
+
+    .example-card[data-dim="ancient"] { border-top-color: var(--ancient); }
+    .example-card[data-dim="modern"] { border-top-color: var(--modern); }
+    .example-card[data-dim="global"] { border-top-color: var(--global); }
+
+    .dim-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .example-card[data-dim="ancient"] .dim-pill { background: var(--ancient-bg); color: var(--ancient); border: 1px solid var(--ancient-border); }
+    .example-card[data-dim="modern"] .dim-pill { background: var(--modern-bg); color: var(--modern); border: 1px solid var(--modern-border); }
+    .example-card[data-dim="global"] .dim-pill { background: var(--global-bg); color: var(--global); border: 1px solid var(--global-border); }
+
+    .example-headline {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .conflict-box {
+      background: var(--bg-soft);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-paper);
+    }
+
+    .conflict-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .conflict-text {
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .think-prompt-box {
+      background: #FCF9F0;
+      border: 1px dashed #D1B87E;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .think-prompt-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #825E0A;
+      margin-bottom: 4px;
+    }
+
+    .think-prompt-q {
+      font-size: 14.5px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .reveal-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #FAF7F0;
+      transition: opacity 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .reveal-btn:hover {
+      opacity: 0.92;
+    }
+
+    .example-card[data-dim="ancient"] .reveal-btn { background: var(--ancient); }
+    .example-card[data-dim="modern"] .reveal-btn { background: var(--modern); }
+    .example-card[data-dim="global"] .reveal-btn { background: var(--global); }
+
+    .reveal-btn.revealed {
+      background: var(--bg-ink-soft) !important;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* 展開後的教學模組 */
+    .modules-wrap {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-paper);
+      gap: 18px;
+      flex-direction: column;
+    }
+
+    .modules-wrap.open {
+      display: flex;
+    }
+
+    .module-block {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-paper);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .module-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-ink-soft);
+      color: var(--text-muted);
+    }
+
+    .module-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn, .cloze-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover, .cloze-toggle-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .cloze-toggle-btn.active {
+      background: var(--text-main);
+      color: #FAF7F0;
+      border-color: var(--text-main);
+    }
+
+    .narrative-text {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+
+    .expand-tip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 挖空自測詞彙 */
+    .cloze-blank {
+      display: inline-block;
+      min-width: 52px;
+      padding: 0 8px;
+      margin: 0 2px;
+      border-radius: 5px;
+      background: #2C2A29;
+      color: #2C2A29;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+      border-bottom: 2px solid var(--global-gold);
+      font-weight: 700;
+    }
+
+    .cloze-blank.uncovered {
+      background: #FFF6DC;
+      color: #7D5804;
+    }
+
+    .cloze-keyword-highlight {
+      font-weight: 700;
+      background: linear-gradient(transparent 62%, rgba(184, 134, 11, 0.22) 62%);
+      padding: 0 2px;
+    }
+
+    .quote-box {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .quote-source {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .quote-trans {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 一例多用・逐題剪裁指南 */
+    .tailor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tailor-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .tailor-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-paper);
+    }
+
+    .tailor-topic {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ext-tag-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ext-tag-btn:hover {
+      background: var(--text-main);
+      color: #FAF7F0;
+      border-color: var(--text-main);
+    }
+
+    .tailor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tailor-cell {
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .tailor-keep {
+      background: var(--success-bg);
+      color: #21522E;
+      border: 1px solid #C6E3CE;
+    }
+
+    .tailor-cut {
+      background: var(--danger-bg);
+      color: #7D2828;
+      border: 1px solid #ECCACA;
+    }
+
+    .tailor-pivot {
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: var(--bg-paper);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--global-gold);
+    }
+
+    /* 一段一例・主體段高分示範 */
+    .body-para-card {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF8F1 100%);
+      border: 1px solid #D9C9A8;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .body-para-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .body-para-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .para-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .para-switch-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .para-switch-btn.active {
+      background: var(--text-main);
+      color: #FAF7F0;
+      border-color: var(--text-main);
+    }
+
+    .body-para-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.95;
+      color: var(--text-main);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-paper);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .para-structure-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .struct-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* 隨堂例證診斷測驗 */
+    .quiz-card {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-score-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .quiz-item {
+      border: 1px solid var(--border-paper);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--bg-paper);
+    }
+
+    .quiz-q-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .quiz-sample {
+      font-size: 14.5px;
+      line-height: 1.75;
+      background: var(--bg-card);
+      border-left: 3px solid var(--border-strong);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--bg-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #B7DEC2;
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #EAC1C1;
+    }
+
+    .quiz-summary-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #FCF9F0;
+      border: 1px solid #D9C398;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-summary-banner.visible {
+      display: flex;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--text-main);
+      color: #FAF7F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 768px) {
+      .angles-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabs-bar {
+        grid-template-columns: 1fr;
+      }
+      .tailor-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 24px;
+      }
+      .search-input, .search-input:focus {
+        width: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">策</div>
+        <div>
+          <span class="brand-title">古今中外・議論文立體例證百寶箱</span>
+          <span class="brand-sub">HKDSE 中文卷二中五自學庫（可累積多期）</span>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <select id="issueSelect" class="issue-select" aria-label="選擇期數"></select>
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="搜尋人物、主題、DSE真題…" aria-label="搜尋全庫例證" />
+          <button id="searchClearBtn" class="search-clear" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 延伸主題標籤篩選器 -->
+    <section class="tag-filter-section" aria-label="一例多用主題篩選">
+      <div class="tag-filter-header">
+        <span class="tag-filter-label">一例多用・跨期延伸主題篩選（每項均附逐題剪裁解說）</span>
+        <button id="resetFilterBtn" class="btn-ghost" type="button" style="display:none;">返回本期檢視</button>
+      </div>
+      <div id="tagFilterBar" class="tag-filter-list"></div>
+    </section>
+
+    <!-- 跨期檢索 / 標籤篩選結果 -->
+    <section id="searchResultsPanel" class="search-results-panel" aria-live="polite">
+      <div class="search-results-top">
+        <h2 id="searchResultsTitle" class="search-results-title">檢索結果</h2>
+        <button id="closeSearchBtn" class="btn-ghost" type="button">關閉檢索</button>
+      </div>
+      <div id="searchHitGrid" class="search-hit-grid"></div>
+    </section>
+
+    <!-- 本週主題破題區 -->
+    <section id="heroCard" class="hero-card"></section>
+
+    <!-- 時空切換分頁與例證區 -->
+    <section aria-label="三維例證精研">
+      <div class="section-header">
+        <h2 class="section-title">時空三維例證・先思考後翻牌</h2>
+        <span class="section-hint">切換「古代／現代／外國」分頁，先構思扣題方法再展開示範與逐題剪裁</span>
+      </div>
+      <div id="tabsBar" class="tabs-bar" role="tablist"></div>
+      <div id="exampleCardContainer"></div>
+    </section>
+
+    <!-- 一段一例・主體段高分示範 -->
+    <section id="bodyParaSection" class="body-para-card"></section>
+
+    <!-- 隨堂例證病句診斷測驗 -->
+    <section id="quizSection" class="quiz-card"></section>
+
+    <footer>
+      DSE 中文科卷二寫作訓練 ・ 堅持「一段一例」與「逐題剪裁」原則 ・ 支援每週於 WEEKLY_DATA 陣列增量累積
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">已複製到剪貼簿</div>
+
+  <script>
+    // =========================================================================
+    // 【每週資料陣列 WEEKLY_DATA】
+    // 老師每週只需在此陣列尾端新增一個期數物件，網頁即自動累積並支援跨期搜尋與篩選。
+    // 點題分析句請以 {{關鍵詞}} 標記核心扣題字眼，供「挖空自測」功能自動識別。
+    // 原則：
+    // 1. 每個例子凡列出「延伸適用主題／真題」，均必須在 tailoringGuides 中逐題提供「取（保留放大）」、「捨（刪減避寫）」與「轉化扣題句」。
+    // 2. 主體段示範嚴守 DSE 議論文「一段一例」寫法，不把三個例子硬塞進同一段。
+    // =========================================================================
+    const WEEKLY_DATA = [
+      {
+        issueNumber: 1,
+        weekLabel: "第 1 期",
+        theme: "守正與創新",
+        lead: "「守正」並非墨守成規，而是守住價值的根脈與核心精神；「創新」亦非憑空推翻，而是在時代變遷中為傳統尋得新的載體與生命力。",
+        angles: [
+          {
+            type: "角度一・立論根基",
+            isDialectic: false,
+            title: "守正是創新的底氣，創新是守正的延續",
+            detail: "缺乏根基的求新易流於浮誇短視；唯有先讀懂前人積澱的核心精神，革新才有方向與靈魂，令傳統不致隨時代淘汰。"
+          },
+          {
+            type: "角度二・方法轉化",
+            isDialectic: false,
+            title: "守「道」而變「器」，破除形式枷鎖",
+            detail: "審題時可區分「不可變的本質（道）」與「可調整的工具或形式（器）」，說明改進載體與方法，正是為了更有效地傳承本心。"
+          },
+          {
+            type: "角度三・反面／讓步辯證（衝 5* 關鍵）",
+            isDialectic: true,
+            title: "警惕「為新而新」的失根，或「藉守正為名」的僵化",
+            detail: "可先讓步承認革新伴隨風險，再指出：若一味迎合潮流而抽空原有價值，創新只剩空殼；反之若把陳規當作不可觸碰的教條，守正便淪為阻礙進步的包袱。"
+          }
+        ],
+        examples: {
+          ancient: {
+            dimKey: "ancient",
+            dimName: "中國古代經典",
+            eraBadge: "宋末元初・技藝革新",
+            title: "黃道婆改製三錠紡車：承黎族古法而衣被天下",
+            background: "宋末元初，上海松江烏泥泾土地貧瘠，民生困苦。黃道婆早年流落海南崖州，在當地向黎族姐妹學習棉紡技藝三十餘年。",
+            conflict: "年近半百返鄉後，面對家鄉紡織工具簡陋、效率低下的困局，她既要保留黎族繁複精良的織造法度，又要解決江南手搖單錠紡車產量極低的瓶頸。",
+            thinkQuestion: "黃道婆並無推翻黎族紡織法度，她的「創新」具體表現在哪裡？這如何體現「守正與創新」的相輔相成？",
+            narrative: "宋末元初黃道婆自崖州習成黎族棉紡技藝返鄉，既完整承傳「錯紗、配色」等傳統法度，又革新工具，將手搖單錠改為腳踏三錠紡車，效率倍增，終令松江棉布「衣被天下」。",
+            expandTip: "詳寫提示：寫入主體段時，可具體描寫她將一尺小彈弓改為四尺繩弦大弓，以及單手牽三紗的動作細節，突顯改良背後的匠心。",
+            analysis: "黃道婆的可貴，在於沒有把前人手藝封存為一成不變的教條，而是{{守住精良技藝之正}}，再以{{改良生產工具之新}}回應民生所需，真正令{{傳統工藝重煥生機}}。",
+            quote: "師其意，不師其辭。",
+            quoteSource: "唐・韓愈《答李翊書》",
+            quoteTranslation: "學習前人的精神意旨與法度，而不盲目照搬表面的字句與形式。",
+            tailoringGuides: [
+              {
+                tag: "傳統與創新",
+                question: "2016 DSE 卷二：「傳統往往是創新的包袱」",
+                keep: "放大她完整承傳黎族「錯紗、配色」古法為根基，再在此上研製腳踏三錠紡車。",
+                cut: "略去她早年流落崖州的身世細節，免得重心滑向身世坎坷。",
+                pivot: "黎族傳統技法非但不是包袱，反而為她提供了改良紡車的技術基石，證明守正與創新相輔相成。"
+              },
+              {
+                tag: "專精與突破",
+                question: "2022 DSE 卷二：「與其一生專精一事，不如發展多元人生」",
+                keep: "強調她在崖州三十餘年專注鑽研棉紡一門，返鄉後仍深耕同一領域，方能看穿單錠紡車的瓶頸。",
+                cut: "不必鋪陳「衣被天下」的商業外銷史，聚焦個人技藝精進的深度。",
+                pivot: "正因她畢生專精棉紡一事，才能在細微處看破舊制局限，實現從單錠到三錠的關鍵突破。"
+              },
+              {
+                tag: "無私與惠民",
+                question: "常見命題：談「知識共享／利民與務實」",
+                keep: "突出她返鄉後毫無保留將改良工具與「綜線、挈花」技法傳授鄉鄰，改善貧瘠家鄉的民生。",
+                cut: "減少純機械構造的技術術語，重在呈現技藝如何惠及百姓衣食。",
+                pivot: "技藝若藏於私囊便難成大用；黃道婆以務實革新解民之困，讓一門手藝化為澤被江南的公共財富。"
+              }
+            ]
+          },
+          modern: {
+            dimKey: "modern",
+            dimName: "現代華人／香港當代",
+            eraBadge: "香港當代（2017年獲獎）・文化保育",
+            title: "灣仔藍屋建築群：「留屋留人」的活態保育奇蹟",
+            background: "建於二十至五十年代的灣仔藍屋、黃屋與橙屋唐樓建築群，見證香港草根社區變遷，卻曾面臨清拆或改建成純商業旅遊景點的危機。",
+            conflict: "若只保留建築外殼而遷走老街坊，唐樓便成失去靈魂的標本；但若不更新陳舊設施與營運模式，老屋又難以維持生計與現代居住安全。",
+            thinkQuestion: "比起將古蹟改造成高級商場，藍屋的「留屋留人」計劃如何同時兼顧「守住社區根脈」與「注入現代活力」？",
+            narrative: "面對舊區清拆壓力，聖雅各福群會與灣仔街坊推動「We 嘩藍屋」計劃，堅持「留屋留人」守護戰前唐樓紋理與鄰里網絡，並引入社企餐廳與故事館，2017年首奪聯合國教科文組織亞太區保育卓越大獎。",
+            expandTip: "詳寫提示：寫入主體段時，可對比「空殼式打卡古蹟」與藍屋保留露台、引入社企糖水店及故事館的共生做法。",
+            analysis: "藍屋的成功證明保育不必在「拆除」與「凍結」間二選一；唯有{{守住社區人情與歷史肌理}}，並以{{社企共享模式注入新血}}，古蹟方能成為{{活在當下的城市記憶}}。",
+            quote: "周雖舊邦，其命維新。",
+            quoteSource: "《詩經・大雅・文王》",
+            quoteTranslation: "周朝雖然是歷史悠久的古國，但它的天命與生機在於不斷革新。",
+            tailoringGuides: [
+              {
+                tag: "傳統與創新",
+                question: "2016 DSE 卷二：「傳統往往是創新的包袱」",
+                keep: "突顯「留屋留人」如何將戰前唐樓的鄰里互助傳統轉化為「好鄰居計劃」與社區共享經濟。",
+                cut: "刪去建築年份、外牆油漆顏色由來等純歷史考據細節。",
+                pivot: "老唐樓的居住記憶並未成為發展包袱，反而啟發了別樹一幟的社區社企創新，贏得國際認可。"
+              },
+              {
+                tag: "轉化缺憾",
+                question: "2025 DSE 卷二：「為不完美添色彩」",
+                keep: "扣連題目引文「活化破舊建築」，描寫藍屋昔日殘舊擠迫的缺憾，如何透過復修與社區藝術重新發亮。",
+                cut: "不必詳述立法會撥款金額與建築事務所名稱，集中寫舊貌與新生的對比。",
+                pivot: "破舊老屋縱有歲月痕跡，只要賦予人的溫度與新功能，便能為不完美的老區添上文化色彩。"
+              },
+              {
+                tag: "個人與群體",
+                question: "常見命題：談「社區凝聚力／人情味」",
+                keep: "放大街坊、社工與保育人士跨界別攜手爭取，令工人階級社區網絡免於瓦解。",
+                cut: "淡化建築結構工程描述，聚焦居民共同參與規劃與導賞團的群體連結。",
+                pivot: "藍屋保育的不只是磚瓦，更是人與人之間的守望相助，見證群體協作如何抵禦城市的冷漠與割裂。"
+              }
+            ]
+          },
+          global: {
+            dimKey: "global",
+            dimName: "外國歷史／國際視野",
+            eraBadge: "西班牙建築史（1883–2026）・藝術與力學",
+            title: "高第與聖家堂：從哥德傳統走進自然曲線的百年聖殿",
+            background: "1883年，加泰隆尼亞建築師安東尼・高第接手巴塞隆納聖家堂工程，當時歐洲教堂普遍遵循嚴格的傳統哥德式直線與飛扶壁結構。",
+            conflict: "高第既希望延續天主教教堂莊嚴升騰的宗教傳統，又認為生硬的直角與外置飛扶壁如同拐杖般笨拙，渴望尋找更輕盈且具生命力的建築語言。",
+            thinkQuestion: "高第捨棄了傳統哥德式的外置扶壁，為何反而稱自己的創新是「回歸本源」？",
+            narrative: "高第接掌聖家堂後，守住哥德建築崇高莊嚴的精神，卻捨棄傳統直線與飛扶壁，師法大自然的樹枝分叉與懸鏈線力學，建構出如森林般的採光石柱，歷經百餘年建造，主塔終在高第逝世百週年（2026年）落成。",
+            expandTip: "詳寫提示：寫入主體段時，可補充高第以倒掛沙袋模型反覆推算重力曲線的細節，突顯藝術想像背後的科學嚴謹。",
+            analysis: "高第並未背棄建築傳統，而是透過{{回歸自然力學的本源}}，打破形式陳規，把冰冷石材化為會呼吸的聖殿，印證{{真正的原創源自對根本規律的敬畏}}。",
+            quote: "原創性就在於回歸到事物的本源。",
+            quoteSource: "西班牙建築師 安東尼・高第（Antoni Gaudí）",
+            quoteTranslation: "真正的創新不是無根的奇思妙想，而是回到事物最根本的自然法則中尋找答案。",
+            tailoringGuides: [
+              {
+                tag: "傳統與創新",
+                question: "2016 DSE 卷二：「傳統往往是創新的包袱」",
+                keep: "對比傳統哥德教堂的「外置飛扶壁」與高第的「樹枝分叉承重柱」，說明他守住宗教莊嚴而突破舊形。",
+                cut: "不必羅列十八座尖塔分別代表哪位聖徒，以免流於旅遊指南。",
+                pivot: "傳統哥德式的崇高精神是創作養分，唯有盲從外置扶壁的舊形式才會淪為包袱。"
+              },
+              {
+                tag: "模仿與個性",
+                question: "2023 DSE 卷二：「模仿缺乏個性」",
+                keep: "強調高第「師法自然」——從樹枝分叉與海螺螺旋取材，卻經過力學轉化，成就舉世無雙的曲線風格。",
+                cut: "略去聖家堂募捐緩慢的歷史背景，聚焦「師法自然卻不失個性」的轉化過程。",
+                pivot: "高第的聖家堂證明，真正的模仿不是複製表象，而是借鑑自然法則並融鑄出獨一無二的個人語彙。"
+              },
+              {
+                tag: "專精與突破",
+                question: "2022 DSE 卷二：「一生專精一事 vs 發展多元人生」",
+                keep: "放大他晚年推掉巴黎與紐約合約、長駐工地四十三年專心打磨聖家堂一事。",
+                cut: "減少與哥德式建築史的對比篇幅，重在刻畫他對單一志業的極致投入。",
+                pivot: "若無四十三年如一日的專精與駐場推敲，百年聖殿便難以從藍圖化為現實。"
+              }
+            ]
+          }
+        },
+        bodyParagraphs: {
+          ancient: {
+            dimName: "中國古代例・一段一例示範",
+            wordCount: "約 235 字",
+            paragraph: "真正的創新從不意味著割裂傳統，反而是建立在對前人精髓的深切理解之上。（論點句）宋末元初紡織家黃道婆早年在崖州向黎族學習棉紡技藝三十餘年，返鄉後並未推翻這套講究「錯紗、配色、綜線、挈花」的繁複古法，而是看準江南手搖單錠紡車產量低下的痛點，動手革新生產工具：她將一尺小彈弓改製成四尺繩弦大弓，又把手搖紡車改良為腳踏三錠紡車，令人得以單手同時牽引三根紗線，效率倍增，終令松江棉布「衣被天下」。（詳例鋪陳）試想若黃道婆未曾守住黎族織造法度之正，單憑空想改良器械，織出的布匹亦難臻精良；正因她以古法為根、以器物革新為翼，傳統手藝方能回應民生所需，歷久彌新。（扣題剖析與小結）"
+          },
+          modern: {
+            dimName: "現代香港例・一段一例示範",
+            wordCount: "約 230 字",
+            paragraph: "在急功近利的現代都市中，保育傳統往往被誤解為把舊物凍結起來，然而「守正與創新」的結合，卻能讓歷史真正活在當下。（論點句）香港灣仔藍屋建築群曾面臨清拆或改建為純商業旅遊區的危機，但聖雅各福群會與街坊拒絕「留殼不留人」的空洞做法，推動「We 嘩藍屋」計劃。他們一方面細心修復建於上世紀初的唐樓建築與寬闊露台，堅持「留屋留人」以守住草根社區的鄰里人情；另一方面卻敢於突破舊式管理，引入現代化水電設施、社區故事館及社企素食與糖水店，讓古蹟得以自給自足，最終於二零一七年首奪聯合國教科文組織亞太區保育卓越大獎。（詳例鋪陳）藍屋證明，只要守住社區人情之「正」，並以社企模式賦予當代之「新」，舊建築非但不是城市發展的負累，更能成為延續文化根脈的活教材。（扣題剖析與小結）"
+          },
+          global: {
+            dimName: "外國視野例・一段一例示範",
+            wordCount: "約 225 字",
+            paragraph: "放眼世界藝術與建築史，大師級的突破往往源於對根本規律的敬畏，而非為反叛而反叛。（論點句）西班牙建築師高第接掌巴塞隆納聖家堂時，歐洲教堂普遍恪守傳統哥德式的直線與外置飛扶壁。高第深明教堂必須守住莊嚴升騰的宗教本心，卻敏銳察覺外置石壁如同拐杖般生硬，於是轉而師法大自然：他以倒掛沙袋模型反覆推算重力曲線，捨棄飛扶壁，改以樹枝分叉狀的石柱承重，讓陽光透過彩繪玻璃灑落，猶如置身森林聖殿；歷經百餘年接力建造，主塔終在高第逝世百週年之際落成。（詳例鋪陳）正如高第所言「原創性就在於回歸到事物的本源」，他沒有拋棄傳統精神，而是用自然力學的新語彙重新演繹莊嚴，印證守正方能為創新注入不朽的靈魂。（扣題剖析與小結）"
+          }
+        },
+        quiz: [
+          {
+            id: "q1",
+            sample: "「元代的黃道婆去過海南學習織布，回來後發明了三錠紡車，還教會大家織出各種花紋，令松江布非常有名，大家都叫她黃婆婆。可見古人非常聰明，值得我們學習。」",
+            options: ["有例無議", "偏離題旨", "詳略失衡", "強行硬套"],
+            answer: 0,
+            explanation: "這段話只把黃道婆的事蹟敘述了一遍，結尾卻只泛泛稱讚「古人非常聰明」，完全沒有剖析她如何「守住黎族古法之正」與「改良工具之新」，屬於典型的「有例無議」。"
+          },
+          {
+            id: "q2",
+            sample: "「談到守正與創新，西班牙建築師高第設計的聖家堂非常著名。他一生未婚，過著像修士一樣簡樸的生活，拒絕了巴黎與紐約的高薪合約，把四十三年生命都奉獻給這座教堂，最終成為世界遺產，可見人只要專心致志就一定成功。」",
+            options: ["有例無議", "偏離題旨", "詳略失衡", "缺乏出處"],
+            answer: 1,
+            explanation: "這段話把焦點全部放在高第的「簡樸生活」與「專心奉獻」，論點滑向了「成功之道／專注精神」，卻隻字未提他如何承繼哥德傳統並以自然曲線突破形式，屬於「偏離題旨」。"
+          },
+          {
+            id: "q3",
+            sample: "「灣仔藍屋建於二十年代，是一座四層高的戰前唐樓，一九九七年外牆塗成藍色，樓下曾開設林世榮姪兒的武館和鏡涵義學，還有黃屋和橙屋。後來經過很多專家討論，終於在二零一七年拿了大獎。總之這證明了建築要創新。」",
+            options: ["有例無議", "偏離題旨", "詳略失衡", "張冠李戴"],
+            answer: 2,
+            explanation: "學生花了大量篇幅背誦藍屋的年份、層數與前身細節，卻對真正緊扣「守正與創新」的「留屋留人」原則與「社企活化」一筆帶過，犯了敘例冗贅、重點錯置的「詳略失衡」毛病。"
+          }
+        ]
+      },
+      {
+        issueNumber: 2,
+        weekLabel: "第 2 期",
+        theme: "獨立思考與從眾",
+        lead: "「獨立思考」並非刻意標新立異，而是面對權威、潮流與多數意見時保持清醒的判斷力；唯有辨明是非、審思而後行，才不會在盲目從眾中迷失方向。",
+        angles: [
+          {
+            type: "角度一・立論根基",
+            isDialectic: false,
+            title: "多數不等於真理，獨立思考是求真與突破的前提",
+            detail: "世俗定見與主流風氣往往受限於時代視野；若人云亦云、只求與大眾一致，便容易承襲謬誤，唯有敢於獨立求證，方能看清事物本質。"
+          },
+          {
+            type: "角度二・實踐路徑",
+            isDialectic: false,
+            title: "以事實與自我認知為尺，走出適合自己的路",
+            detail: "審題時可由「知識求真」延伸至「人生抉擇」：獨立思考不只是口頭反對主流，更需要客觀證據、冷靜評估與承擔後果的勇氣作為支撐。"
+          },
+          {
+            type: "角度三・反面／讓步辯證（衝 5* 關鍵）",
+            isDialectic: true,
+            title: "區分「獨立思考」與「盲目反叛」，亦承認理性從眾的價值",
+            detail: "可先讓步承認：群體共識往往凝聚了前人經驗，並非所有主流意見皆為錯謬；若為顯得與眾不同而刻意唱反調，只是另一種情緒化盲從。真正的獨立思考，在於「經審思而擇善從之，遇謬誤則敢於獨行」。"
+          }
+        ],
+        examples: {
+          ancient: {
+            dimKey: "ancient",
+            dimName: "中國古代經典",
+            eraBadge: "北宋・科學實證",
+            title: "沈括《夢溪筆談》：不盲從古籍成說的實地求真",
+            background: "北宋文人普遍尊崇前人典籍與權威注疏，談論地理、天文與物候時多沿襲舊說，少有親身驗證。",
+            conflict: "沈括奉使巡行河北太行山時，所見地貌與當時普遍認知大相逕庭；面對「循古籍舊說最穩妥」的風氣，他選擇相信雙眼與實證，還是隨俗附和？",
+            thinkQuestion: "沈括在太行山崖壁看到螺蚌殼與卵石帶後，為何不把它當作奇聞一笑置之？這對我們破除「盲從權威」有何啟發？",
+            narrative: "北宋科學家沈括不盲從前人典籍定見，奉使河北行經太行山時，細察崖壁間橫亙如帶的螺蚌殼與卵石，據實推斷華北平原原為古海濱與泥沙沖積而成；又親測指南針「常微偏東，不全南也」，以實證寫成《夢溪筆談》。",
+            expandTip: "詳寫提示：寫入主體段時，可引用《夢溪筆談》中「橫亙石壁如帶」及「此乃昔之海濱，今東距海已近千里」的觀察推理過程，突顯他以實證打破成見的思維步驟。",
+            analysis: "沈括的可貴，在於沒有把前人書本奉為不可質疑的圭臬，而是憑藉{{親身觀察與獨立推論}}打破世俗成見，證明唯有{{不盲從權威與舊說}}，方能觸及{{事物的真實規律}}。",
+            quote: "盡信《書》，則不如無《書》。",
+            quoteSource: "《孟子・盡心下》",
+            quoteTranslation: "如果對書本記載全盤盲信而不加思考辨別，那還不如沒有書本。",
+            tailoringGuides: [
+              {
+                tag: "實證與求真",
+                question: "常見命題：談「批判思維／不盲從權威」",
+                keep: "放大他面對太行山螺蚌殼與磁偏角現象時，拒絕照搬古籍成說、堅持以觀察與實測立論的求真態度。",
+                cut: "略去沈括參與王安石變法的仕途起伏，以免分散焦點。",
+                pivot: "面對權威典籍與世人定見，沈括以實地勘察代人云亦云，展現了獨立思考者最可貴的求真精神。"
+              },
+              {
+                tag: "傳統與創新",
+                question: "2016 DSE 卷二：「傳統往往是創新的包袱」",
+                keep: "突顯他既博覽古代典籍（如《本草》、曆算），又敢於指出前人記載的錯漏並提出海陸變遷新解。",
+                cut: "減少純地質名詞解釋，聚焦「尊重前人知識而不被舊說束縛」的張力。",
+                pivot: "傳統典籍本是知識起點，唯獨當人放棄獨立思辨、把舊說當作教條時，傳統才會淪為阻礙認知革新的包袱。"
+              },
+              {
+                tag: "專精與突破",
+                question: "2022 DSE 卷二：「與其一生專精一事，不如發展多元人生」",
+                keep: "若立場傾向「多元人生」，可放大沈括兼通地理、天文、曆算、醫學與工程，跨領域互證方能成就《夢溪筆談》百科全書式視野。",
+                cut: "不必只停留在單一磁偏角實驗，應點出其廣博學養如何促成跨學科洞察。",
+                pivot: "沈括憑藉廣博涉獵與跨界觀察，方能將地理、物理與歷史融會貫通，印證多元探索同樣能開創非凡高度。"
+              }
+            ]
+          },
+          modern: {
+            dimKey: "modern",
+            dimName: "現代華人／香港當代",
+            eraBadge: "香港當代（2014–2024）・體壇抉擇",
+            title: "張家朗：中四休學轉全職，走出主流升學以外的金牌路",
+            background: "在香港重視公開試成績與傳統升學的社會氛圍下，多數中學生順應主流期望，把考入大學視為最穩妥的唯一出路。",
+            conflict: "2014年，就讀中四的張家朗面對學業與劍擊難以兼顧的抉擇：順從大眾眼中的安穩升學路，還是甘冒風險休學轉為全職運動員，專注追尋尚未有把握的體育志業？",
+            thinkQuestion: "張家朗當年的決定為何稱得上是「獨立思考」而非一時衝動的「盲目反叛」？我們該如何分辨兩者？",
+            narrative: "面對香港重視傳統升學的主流風氣，張家朗於2014年中四時審慎評估自身志趣與潛能，毅然休學轉為全職劍擊運動員；此後承受無數低潮與壓力，終在2021年東京奧運及2024年巴黎奧運兩奪男子花劍個人金牌，成為香港首位兩奪奧運金牌的運動員。",
+            expandTip: "詳寫提示：寫入主體段時，可對比香港社會「讀書升大」的單一成功模板，並點出他轉全職後並非一帆風順，而是靠冷靜調整心態與長期苦練，最終兩登奧運之巔。",
+            analysis: "張家朗的成就提醒我們，主流道路雖看似安穩，卻未必適合每一個人；唯有{{清醒認清自身志向與實力}}，並以{{長期自律承擔獨立抉擇}}，才不會在{{盲目跟風中埋沒潛能}}。",
+            quote: "雖千萬人，吾往矣。",
+            quoteSource: "《孟子・公孫丑上》",
+            quoteTranslation: "只要反躬自省確信合於正道，縱使面對千萬人的阻攔或異議，我也義無反顧地前行。",
+            tailoringGuides: [
+              {
+                tag: "抉擇與堅持",
+                question: "常見命題：談「人生選擇／不隨波逐流」",
+                keep: "聚焦2014年中四休學轉全職時的冷靜評估與承擔，以及往後十年間從青澀到兩奪奧運金牌的堅持。",
+                cut: "不必逐場詳述巴黎奧運每一輪比數細節，免得寫成體育新聞報道。",
+                pivot: "不從眾並不靠一時血氣，張家朗以十年苦練印證了當年獨立抉擇的眼光，走出屬於自己的成功定義。"
+              },
+              {
+                tag: "專精與突破",
+                question: "2022 DSE 卷二：「與其一生專精一事，不如發展多元人生」",
+                keep: "若立場傾向「專精一事」，放大他早早鎖定花劍一門、全職投入逾十年反覆打磨技術與臨場心理素質。",
+                cut: "淡化「香港升學風氣」的社會背景分析，集中刻畫「把一件事做到極致」的深度。",
+                pivot: "正因他願意放下旁鶩、十數年專精於花劍一技，方能在高手雲集的奧運決賽上兩度頂住壓力衛冕奪金。"
+              },
+              {
+                tag: "模仿與個性",
+                question: "2023 DSE 卷二：「模仿缺乏個性」",
+                keep: "從「人生軌跡」切入：若一味模仿他人公認的升學與職業路徑，便容易失去獨特志趣；獨立評估自身條件才能活出鮮明個性。",
+                cut: "刪去劍擊規則與裝備細節，緊扣「盲目仿效主流模板」與「走出個人風格」的對比。",
+                pivot: "人生若只懂複製大眾眼中的標準劇本，便難見真我；張家朗打破單一成功想像，正體現不盲目模仿的個性價值。"
+              }
+            ]
+          },
+          global: {
+            dimKey: "global",
+            dimName: "外國歷史／國際視野",
+            eraBadge: "奧匈醫學史（1847年）・實證破局",
+            title: "塞麥爾維斯：獨排醫學界眾議、推行洗手消毒的先驅",
+            background: "1847年，匈牙利裔醫生伊格納茲・塞麥爾維斯在維也納總醫院產科任職。當時歐洲醫學界普遍信奉「瘴氣論」，認為產褥熱源於空氣污濁或體液失衡，醫護人員解剖遺體後從不消毒雙手。",
+            conflict: "他發現由醫生及醫學生接生的第一產科病房，產褥熱死亡率遠高於由助產士接生的第二病房。要挑戰整個保守醫學界的共識並要求同僚「承認自己雙手帶菌」，勢必招致排擠。",
+            thinkQuestion: "塞麥爾維斯生前遭到主流醫學界冷待與打壓，為何後世仍尊他為「母親救星」？這揭示了「真理」與「多數意見」之間怎樣的關係？",
+            narrative: "1847年，醫生塞麥爾維斯在維也納總醫院力排當時主流「瘴氣論」，透過對比兩間產房的死亡數據，推斷醫生解剖遺體後未潔手便接生是產褥熱主因；他規定醫護以漂白粉溶液洗手，令該病房死亡率由逾一成驟降至約百分之一至二，雖生前飽受學界排擠，終奠定現代醫療消毒基礎。",
+            expandTip: "詳寫提示：寫入主體段時，可具體對比第一病房（醫生接生、死亡率高企）與第二病房（助產士接生、死亡率較低）的數據差異，突顯他並非空口反對權威，而是以嚴謹實證立論。",
+            analysis: "塞麥爾維斯的遭遇沉痛地說明，{{多數人的共識絕不等於真理}}；面對根深蒂固的集體盲點，唯有敢於{{以證據挑戰主流成見}}，人類社會方能衝破愚昧、{{迎來真正的進步}}。",
+            quote: "一種觀點被廣泛接受，絕不能證明它並非荒謬。",
+            quoteSource: "英國哲學家 伯特蘭・羅素（Bertrand Russell）《婚姻與道德》",
+            quoteTranslation: "某個看法即使被大多數人普遍認同，也絕不能作為它正確無誤的證據。",
+            tailoringGuides: [
+              {
+                tag: "真理與多數",
+                question: "常見命題：談「獨排眾議／堅持真理」",
+                keep: "放大當時整個歐洲醫學界視「瘴氣論」為鐵律，而他敢於憑臨床數據逆流推行洗手制度，拯救無數產婦性命。",
+                cut: "不必詳述他晚年精神失常的私人悲劇細節，避免偏離「獨立思考與真理」主線。",
+                pivot: "當錯誤觀念成為眾口一詞的共識時，塞麥爾維斯的逆風求真證明：推動時代前行的，往往是敢於直面證據的少數清醒者。"
+              },
+              {
+                tag: "傳統與創新",
+                question: "2016 DSE 卷二：「傳統往往是創新的包袱」",
+                keep: "突顯維也納保守醫學權威固守傳統「瘴氣論」與醫生尊嚴，成為阻礙洗手消毒法普及的沉重包袱。",
+                cut: "減少具體化學名詞鋪陳，集中寫舊觀念如何壓制革新實踐。",
+                pivot: "在維也納產科史中，被奉為圭臬的傳統醫學成說非但未能救人，反而成了排斥科學創新的致命包袱。"
+              },
+              {
+                tag: "實證與求真",
+                question: "常見命題：談「理性思辨與科學精神」",
+                keep: "細寫他對比第一、二病房差異並以漂白粉溶液洗手驗證因果的邏輯過程，強調其論點建基於實證而非臆測。",
+                cut: "淡化與同僚爭執的情緒描寫，突出冷靜求證的科學方法。",
+                pivot: "真正的獨立思考絕非意氣之爭，塞麥爾維斯以對照數據與臨床結果說話，展現了理性求真的力量。"
+              }
+            ]
+          }
+        },
+        bodyParagraphs: {
+          ancient: {
+            dimName: "中國古代例・一段一例示範",
+            wordCount: "約 235 字",
+            paragraph: "獨立思考的起點，在於面對權威典籍與世俗成說時，始終保持懷疑與求證的清醒。（論點句）北宋學者沈括身處尊崇古籍注疏的時代，文人論述天文地理多沿襲前人定見，他卻拒絕人云亦云。奉使巡行河北太行山時，沈括細察山崖石壁間竟有螺蚌殼與卵石橫亙如帶，沒有因古書未載便視而不見，反而據實推斷此地原為遠古海濱，華北平原乃由泥沙長期沖積而成；他更親身實測磁石指南，敏銳發現磁針「常微偏東，不全南也」，如實記錄磁偏角現象，寫成傳世名著《夢溪筆談》。（詳例鋪陳）試想若沈括當年只懂隨俗附和、盡信書本而不敢獨立思辨，這些超越時代的科學洞見便無從誕生；正因他以實證破除盲從，方能觸及事物的真實規律。（扣題剖析與小結）"
+          },
+          modern: {
+            dimName: "現代香港例・一段一例示範",
+            wordCount: "約 235 字",
+            paragraph: "在講求標準答案的現代社會裏，盲目從眾往往令人走上看似安穩卻未必適合自己的道路；唯有獨立審視自身志趣，方能開拓屬於自己的人生高度。（論點句）香港社會向來重視公開試成績與傳統升學，多數學生順應主流期望把考入大學視為唯一出路，然而張家朗於二零一四年就讀中四時，面對學業與劍擊難以兼顧的關口，卻沒有隨波逐流。他冷靜評估自身的體育潛能與志向，毅然休學轉為全職劍擊運動員，其後在無數傷患、低潮與外界質疑中自律苦練，終先後於二零二一年東京奧運及二零二四年巴黎奧運兩奪男子花劍個人金牌。（詳例鋪陳）張家朗的抉擇絕非一時衝動的標新立異，而是建基於清醒自我認知與長期承擔的獨立判斷，證明不盲從單一成功模板，更能活出無可取代的價值。（扣題剖析與小結）"
+          },
+          global: {
+            dimName: "外國視野例・一段一例示範",
+            wordCount: "約 235 字",
+            paragraph: "回望人類文明進程，多數人的共識從來不等於真理，唯有敢於在集體盲點中獨立思考的人，才能推動時代衝破愚昧。（論點句）一八四七年，醫生塞麥爾維斯任職於維也納總醫院產科，當時歐洲醫學界普遍信奉「瘴氣論」，醫護解剖遺體後從不消毒雙手便直接接生。塞麥爾維斯卻不盲從權威定見，透過細心對比醫生病房與助產士病房的死亡率差異，敏銳推斷未經清潔的雙手才是引發產褥熱的元兇，於是力排眾議推行漂白粉溶液洗手制度，令該病房死亡率由逾一成驟降至約百分之一至二。（詳例鋪陳）儘管他生前因挑戰主流共識而遭學界排擠，後世卻證明其洞見拯救了無數生命；正如哲學家羅素所言，觀點被廣泛接受絕不能證明它並非荒謬，唯有堅守獨立求真，社會方能免於集體盲從的代價。（扣題剖析與小結）"
+          }
+        },
+        quiz: [
+          {
+            id: "q1",
+            sample: "「北宋的沈括非常博學，他寫了一本很有名的《夢溪筆談》，裏面記錄了太行山的螺蚌殼，也寫過指南針和很多古代科技，外國學者都稱讚他是中國科學史上的重要人物。所以我們要多讀書，向沈括學習。」",
+            options: ["有例無議", "偏離題旨", "詳略失衡", "張冠李戴"],
+            answer: 0,
+            explanation: "這段話只泛泛介紹沈括博學與《夢溪筆談》的地位，結尾卻只空泛呼籲「多讀書、向他學習」，完全沒有剖析他如何「不盲從古籍成說、以實證獨立思考」，屬於典型的「有例無議」。"
+          },
+          {
+            id: "q2",
+            sample: "「談到獨立思考與從眾，香港劍擊運動員張家朗在東京奧運和巴黎奧運都贏得金牌。他在巴黎決賽最後關頭非常冷靜，成功逆轉對手奪冠，展現了香港運動員永不放棄的獅子山精神，令人十分感動。」",
+            options: ["有例無議", "偏離題旨", "詳略失衡", "缺乏出處"],
+            answer: 1,
+            explanation: "這段話把重心放在奧運決賽的熱血逆轉與「永不放棄的獅子山精神」，卻隻字未提他當年中四休學轉全職、不盲從香港單一主流升學路的獨立抉擇，論點明顯滑題，屬於「偏離題旨」。"
+          },
+          {
+            id: "q3",
+            sample: "「一八四七年塞麥爾維斯在維也納總醫院工作，那間醫院分為第一產科和第二產科，由不同醫學院教授管理，當地天氣寒冷、建築宏偉，醫學生每天早上會先去解剖室上課再巡房。後來他想到要洗手，這說明我們要獨立思考。」",
+            options: ["有例無議", "偏離題旨", "詳略失衡", "強行硬套"],
+            answer: 2,
+            explanation: "學生花過多篇幅交代醫院分區、天氣與建築等無關枝節，卻對最能扣緊「獨立思考與從眾」的「主流瘴氣論阻力」、「數據對比求證」與「死亡率驟降」一筆帶過，屬於「詳略失衡」。"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態
+    // =========================================================================
+    const state = {
+      currentIssueIndex: WEEKLY_DATA.length - 1,
+      currentDim: "ancient",
+      currentBodyParaDim: "modern",
+      revealedDims: { ancient: false, modern: false, global: false },
+      clozeActive: false,
+      searchQuery: "",
+      activeTag: null,
+      quizAnswers: {}
+    };
+
+    const DIM_ORDER = ["ancient", "modern", "global"];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製到剪貼簿");
+      } catch (e) {
+        showToast("複製失敗，請手動選取文字");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyText(text) {
+      const clean = text.replace(/\{\{(.*?)\}\}/g, "$1");
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(clean).then(
+          () => showToast("已複製到剪貼簿"),
+          () => copyTextFallback(clean)
+        );
+      } else {
+        copyTextFallback(clean);
+      }
+    }
+
+    function renderAnalysisHtml(rawText, isCloze) {
+      const safe = escapeHtml(rawText);
+      return safe.replace(/\{\{(.+?)\}\}/g, (_, kw) => {
+        if (isCloze) {
+          return `<span class="cloze-blank" role="button" tabindex="0" title="點擊揭曉關鍵詞">${kw}</span>`;
+        }
+        return `<span class="cloze-keyword-highlight">${kw}</span>`;
+      });
+    }
+
+    function getAllExtendedTags() {
+      const set = new Set();
+      WEEKLY_DATA.forEach(issue => {
+        DIM_ORDER.forEach(dim => {
+          const ex = issue.examples[dim];
+          if (ex && Array.isArray(ex.tailoringGuides)) {
+            ex.tailoringGuides.forEach(g => set.add(g.tag));
+          }
+        });
+      });
+      return Array.from(set);
+    }
+
+    function renderIssueSelect() {
+      const select = document.getElementById("issueSelect");
+      select.innerHTML = WEEKLY_DATA.map((item, idx) =>
+        `<option value="${idx}" ${idx === state.currentIssueIndex ? "selected" : ""}>${escapeHtml(item.weekLabel)}：${escapeHtml(item.theme)}</option>`
+      ).join("");
+    }
+
+    function renderTagFilterBar() {
+      const bar = document.getElementById("tagFilterBar");
+      const resetBtn = document.getElementById("resetFilterBtn");
+      const tags = getAllExtendedTags();
+      bar.innerHTML = tags.map(tag => {
+        const active = state.activeTag === tag ? "active" : "";
+        return `<button type="button" class="filter-chip ${active}" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+      }).join("");
+
+      resetBtn.style.display = (state.activeTag || state.searchQuery.trim()) ? "inline-block" : "none";
+    }
+
+    function renderSearchResults() {
+      const panel = document.getElementById("searchResultsPanel");
+      const titleEl = document.getElementById("searchResultsTitle");
+      const grid = document.getElementById("searchHitGrid");
+      const q = state.searchQuery.trim().toLowerCase();
+      const tag = state.activeTag;
+
+      if (!q && !tag) {
+        panel.classList.remove("visible");
+        return;
+      }
+
+      const hits = [];
+      WEEKLY_DATA.forEach((issue, issueIdx) => {
+        DIM_ORDER.forEach(dim => {
+          const ex = issue.examples[dim];
+          if (!ex) return;
+          const guides = ex.tailoringGuides || [];
+          const matchesTag = !tag || guides.some(g => g.tag === tag);
+          const haystack = [
+            issue.theme,
+            ex.title,
+            ex.background,
+            ex.narrative,
+            ex.analysis.replace(/\{\{|\}\}/g, ""),
+            ex.quote,
+            guides.map(g => `${g.tag} ${g.question} ${g.keep} ${g.cut} ${g.pivot}`).join(" ")
+          ].join(" ").toLowerCase();
+          const matchesQ = !q || haystack.includes(q);
+          if (matchesTag && matchesQ) {
+            const matchedGuide = tag ? guides.find(g => g.tag === tag) : null;
+            hits.push({ issueIdx, issue, ex, matchedGuide });
+          }
+        });
+      });
+
+      if (tag && q) {
+        titleEl.textContent = `標籤「${tag}」與關鍵詞「${state.searchQuery.trim()}」・共 ${hits.length} 則例證`;
+      } else if (tag) {
+        titleEl.textContent = `一例多用主題「${tag}」・全庫共 ${hits.length} 則適用例證`;
+      } else {
+        titleEl.textContent = `搜尋「${state.searchQuery.trim()}」・共找到 ${hits.length} 則例證`;
+      }
+
+      if (hits.length === 0) {
+        grid.innerHTML = `<div class="search-hit-card"><p class="search-hit-summary" style="margin-bottom:0;">暫時找不到符合條件的例證，建議嘗試其他關鍵詞或清除篩選。</p></div>`;
+      } else {
+        grid.innerHTML = hits.map(({ issueIdx, issue, ex, matchedGuide }) => `
+          <div class="search-hit-card" data-dim="${escapeHtml(ex.dimKey)}">
+            <div class="search-hit-meta">
+              <strong>${escapeHtml(issue.weekLabel)}・${escapeHtml(issue.theme)}</strong>
+              <span>｜${escapeHtml(ex.dimName)}</span>
+            </div>
+            <div class="search-hit-title">${escapeHtml(ex.title)}</div>
+            <p class="search-hit-summary">${escapeHtml(ex.narrative)}</p>
+            ${matchedGuide ? `<p class="search-hit-summary" style="font-size:13px; color:#5E5852;"><strong>【${escapeHtml(matchedGuide.question)}】剪裁重點：</strong>${escapeHtml(matchedGuide.pivot)}</p>` : ""}
+            <button type="button" class="btn-ghost jump-hit-btn" data-issue="${issueIdx}" data-dim="${escapeHtml(ex.dimKey)}">前往該期研讀完整剪裁解說 →</button>
+          </div>
+        `).join("");
+      }
+
+      panel.classList.add("visible");
+    }
+
+    function renderHero() {
+      const issue = WEEKLY_DATA[state.currentIssueIndex];
+      const hero = document.getElementById("heroCard");
+      const anglesHtml = issue.angles.map((ang, i) => `
+        <div class="angle-item ${ang.isDialectic ? "dialectic" : ""}" data-angle-idx="${i}">
+          <button type="button" class="angle-btn" aria-expanded="false">
+            <div>
+              <span class="angle-badge">${escapeHtml(ang.type)}</span>
+              <div class="angle-btn-label">${escapeHtml(ang.title)}</div>
+            </div>
+            <span class="angle-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="angle-body">${escapeHtml(ang.detail)}</div>
+        </div>
+      `).join("");
+
+      hero.innerHTML = `
+        <div class="hero-meta-row">
+          <span class="issue-badge">${escapeHtml(issue.weekLabel)}・核心議題</span>
+          <span class="dse-level-note">DSE 卷二・思辨與敘例訓練</span>
+        </div>
+        <h1 class="hero-title">${escapeHtml(issue.theme)}</h1>
+        <p class="hero-lead">${escapeHtml(issue.lead)}</p>
+        <div class="angles-heading">審題思考角度（點擊展開切入策略）</div>
+        <div class="angles-grid">${anglesHtml}</div>
+      `;
+    }
+
+    function renderTabs() {
+      const issue = WEEKLY_DATA[state.currentIssueIndex];
+      const tabsBar = document.getElementById("tabsBar");
+      tabsBar.innerHTML = DIM_ORDER.map(dim => {
+        const ex = issue.examples[dim];
+        const active = state.currentDim === dim ? "active" : "";
+        return `
+          <button type="button" role="tab" aria-selected="${state.currentDim === dim}" class="tab-btn ${active}" data-dim="${dim}">
+            <span class="tab-era">${escapeHtml(ex.eraBadge)}</span>
+            <span class="tab-name">${escapeHtml(ex.dimName)}</span>
+            <span class="tab-person">${escapeHtml(ex.title.split("：")[0])}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderExampleCard() {
+      const issue = WEEKLY_DATA[state.currentIssueIndex];
+      const ex = issue.examples[state.currentDim];
+      const isRevealed = Boolean(state.revealedDims[state.currentDim]);
+      const container = document.getElementById("exampleCardContainer");
+
+      const tailorHtml = (ex.tailoringGuides || []).map(item => `
+        <div class="tailor-item">
+          <div class="tailor-top">
+            <div class="tailor-topic">${escapeHtml(item.question)}</div>
+            <button type="button" class="ext-tag-btn" data-tag="${escapeHtml(item.tag)}">主題：${escapeHtml(item.tag)}</button>
+          </div>
+          <div class="tailor-grid">
+            <div class="tailor-cell tailor-keep"><strong>取（保留與放大）：</strong>${escapeHtml(item.keep)}</div>
+            <div class="tailor-cell tailor-cut"><strong>捨（刪減與避寫）：</strong>${escapeHtml(item.cut)}</div>
+          </div>
+          <div class="tailor-pivot"><strong>轉化扣題句：</strong>${escapeHtml(item.pivot)}</div>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <article class="example-card" data-dim="${escapeHtml(ex.dimKey)}">
+          <span class="dim-pill">${escapeHtml(ex.dimName)}・${escapeHtml(ex.eraBadge)}</span>
+          <h3 class="example-headline">${escapeHtml(ex.title)}</h3>
+
+          <div class="conflict-box">
+            <div class="conflict-label">人物背景與核心衝突</div>
+            <p class="conflict-text">${escapeHtml(ex.background)} ${escapeHtml(ex.conflict)}</p>
+          </div>
+
+          <div class="think-prompt-box">
+            <div class="think-prompt-title">翻牌前先思考（15 秒構思）</div>
+            <p class="think-prompt-q">${escapeHtml(ex.thinkQuestion)}</p>
+          </div>
+
+          <button type="button" id="revealExampleBtn" class="reveal-btn ${isRevealed ? "revealed" : ""}">
+            ${isRevealed ? "▲ 收合高分敘例、扣題分析與逐題剪裁" : "▼ 展開高分敘例、扣題分析與逐題剪裁"}
+          </button>
+
+          <div class="modules-wrap ${isRevealed ? "open" : ""}">
+            <!-- 模組 1 & 2：精煉敘例 + 詳寫提示 -->
+            <div class="module-block">
+              <div class="module-head">
+                <div class="module-title">
+                  <span>精煉事例概括（80 字內）</span>
+                  <span class="mini-badge">核心敘例骨架（略例）</span>
+                </div>
+                <div class="module-actions">
+                  <button type="button" class="copy-btn" data-copy-target="narrative">一鍵複製</button>
+                </div>
+              </div>
+              <p class="narrative-text">${escapeHtml(ex.narrative)}</p>
+              <div class="expand-tip"><strong>主體段詳寫提示：</strong>${escapeHtml(ex.expandTip)}</div>
+            </div>
+
+            <!-- 模組 3：點題分析句 + 挖空自測 -->
+            <div class="module-block">
+              <div class="module-head">
+                <div class="module-title">
+                  <span>點題分析句（議論文靈魂）</span>
+                  <span class="mini-badge">約 50 字扣題示範</span>
+                </div>
+                <div class="module-actions">
+                  <button type="button" id="clozeToggleBtn" class="cloze-toggle-btn ${state.clozeActive ? "active" : ""}">
+                    ${state.clozeActive ? "關閉挖空自測" : "開啟挖空自測"}
+                  </button>
+                  <button type="button" class="copy-btn" data-copy-target="analysis">一鍵複製</button>
+                </div>
+              </div>
+              <p id="analysisTextEl" class="narrative-text">${renderAnalysisHtml(ex.analysis, state.clozeActive)}</p>
+            </div>
+
+            <!-- 模組 4：專屬名言金句 -->
+            <div class="module-block">
+              <div class="module-head">
+                <div class="module-title">
+                  <span>專屬名言金句</span>
+                </div>
+                <div class="module-actions">
+                  <button type="button" class="copy-btn" data-copy-target="quote">一鍵複製</button>
+                </div>
+              </div>
+              <div class="quote-box">「${escapeHtml(ex.quote)}」</div>
+              <div class="quote-source">—— ${escapeHtml(ex.quoteSource)}</div>
+              <div class="quote-trans">語譯：${escapeHtml(ex.quoteTranslation)}</div>
+            </div>
+
+            <!-- 模組 5：一例多用・逐題剪裁解說 -->
+            <div class="module-block">
+              <div class="module-head">
+                <div class="module-title">
+                  <span>一例多用・逐題剪裁解說（取捨與轉向）</span>
+                  <span class="mini-badge">點擊主題標籤可跨期檢索</span>
+                </div>
+              </div>
+              <div class="tailor-list">${tailorHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // 渲染「一段一例・主體段高分示範」
+    function renderBodyParagraph() {
+      const issue = WEEKLY_DATA[state.currentIssueIndex];
+      const paraData = issue.bodyParagraphs[state.currentBodyParaDim];
+      const el = document.getElementById("bodyParaSection");
+
+      const switchBtns = DIM_ORDER.map(dim => {
+        const item = issue.bodyParagraphs[dim];
+        const active = state.currentBodyParaDim === dim ? "active" : "";
+        return `<button type="button" class="para-switch-btn ${active}" data-para-dim="${dim}">${escapeHtml(item.dimName)}</button>`;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="body-para-head">
+          <div>
+            <span class="mini-badge" style="margin-bottom:6px; display:inline-block;">DSE 實戰原則：一段一例・切忌同段堆砌三例（${escapeHtml(paraData.wordCount)}）</span>
+            <h2 class="body-para-title">主體段「一段一例」高分示範</h2>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="bodyPara">一鍵複製示範段</button>
+        </div>
+        <div class="para-switcher" role="tablist" aria-label="選擇一段一例示範維度">${switchBtns}</div>
+        <p class="body-para-text">${escapeHtml(paraData.paragraph)}</p>
+        <div class="para-structure-bar">
+          <span>高分主體段四步骨架：</span>
+          <span class="struct-step">1. 中心論點句</span>
+          <span>→</span>
+          <span class="struct-step">2. 緊扣題旨的詳例鋪陳</span>
+          <span>→</span>
+          <span class="struct-step">3. 假設／對比深化剖析</span>
+          <span>→</span>
+          <span class="struct-step">4. 扣題小結</span>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const issue = WEEKLY_DATA[state.currentIssueIndex];
+      const quizEl = document.getElementById("quizSection");
+      const total = issue.quiz.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      const itemsHtml = issue.quiz.map((q, idx) => {
+        const key = `${state.currentIssueIndex}-${q.id}`;
+        const chosen = state.quizAnswers[key];
+        const hasChosen = typeof chosen === "number";
+        if (hasChosen) {
+          answeredCount++;
+          if (chosen === q.answer) correctCount++;
+        }
+
+        const optsHtml = q.options.map((opt, optIdx) => {
+          let cls = "quiz-opt-btn";
+          if (hasChosen) {
+            if (optIdx === q.answer) cls += " correct";
+            else if (optIdx === chosen) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" data-qid="${escapeHtml(q.id)}" data-opt="${optIdx}" ${hasChosen ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
+        }).join("");
+
+        const isCorrect = hasChosen && chosen === q.answer;
+        const fbCls = hasChosen ? (isCorrect ? "visible is-correct" : "visible is-wrong") : "";
+        const fbPrefix = isCorrect ? "判斷正確！" : "再想一想！正確診斷為「" + escapeHtml(q.options[q.answer]) + "」。";
+
+        return `
+          <div class="quiz-item">
+            <div class="quiz-q-label">第 ${idx + 1} 題・請診斷以下敘例段落的主要毛病：</div>
+            <div class="quiz-sample">${escapeHtml(q.sample)}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback ${fbCls}">
+              <strong>${fbPrefix}</strong>${escapeHtml(q.explanation)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const done = answeredCount === total;
+      const summaryText = correctCount === total
+        ? `太出色了！你全部答對（${correctCount}/${total}），已掌握避開「有例無議」與「偏題」的要訣！`
+        : `已完成全部測驗（答對 ${correctCount}/${total} 題）。建議重溫解析，寫作時多檢查扣題句與詳略比例！`;
+
+      quizEl.innerHTML = `
+        <div class="quiz-top">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">隨堂例證病句診斷（3 題）</h2>
+            <span class="section-hint">認清考場常見失分陷阱，比死背更多例子更重要</span>
+          </div>
+          <span class="quiz-score-pill">目前進度：${answeredCount}/${total} 題（答對 ${correctCount}）</span>
+        </div>
+        ${itemsHtml}
+        <div class="quiz-summary-banner ${done ? "visible" : ""}">
+          <span style="font-size:14px; font-weight:700; color:#7A5908;">${escapeHtml(summaryText)}</span>
+          <button type="button" id="resetQuizBtn" class="btn-ghost">重新測驗</button>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderIssueSelect();
+      renderTagFilterBar();
+      renderSearchResults();
+      renderHero();
+      renderTabs();
+      renderExampleCard();
+      renderBodyParagraph();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 事件綁定
+    // =========================================================================
+    document.getElementById("issueSelect").addEventListener("change", (e) => {
+      state.currentIssueIndex = Number(e.target.value) || 0;
+      state.revealedDims = { ancient: false, modern: false, global: false };
+      state.clozeActive = false;
+      renderAll();
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      searchClearBtn.classList.toggle("visible", state.searchQuery.length > 0);
+      renderTagFilterBar();
+      renderSearchResults();
+    });
+
+    searchClearBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      renderTagFilterBar();
+      renderSearchResults();
+    });
+
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      state.activeTag = null;
+      state.searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      renderTagFilterBar();
+      renderSearchResults();
+    });
+
+    document.getElementById("closeSearchBtn").addEventListener("click", () => {
+      state.activeTag = null;
+      state.searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      renderTagFilterBar();
+      renderSearchResults();
+    });
+
+    document.getElementById("tagFilterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-chip");
+      if (!btn) return;
+      const tag = btn.getAttribute("data-tag");
+      state.activeTag = state.activeTag === tag ? null : tag;
+      renderTagFilterBar();
+      renderSearchResults();
+    });
+
+    document.getElementById("searchHitGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".jump-hit-btn");
+      if (!btn) return;
+      const issueIdx = Number(btn.getAttribute("data-issue"));
+      const dim = btn.getAttribute("data-dim");
+      state.currentIssueIndex = issueIdx;
+      state.currentDim = dim;
+      state.revealedDims[dim] = true;
+      state.activeTag = null;
+      state.searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      renderAll();
+      document.getElementById("tabsBar").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("heroCard").addEventListener("click", (e) => {
+      const btn = e.target.closest(".angle-btn");
+      if (!btn) return;
+      const item = btn.closest(".angle-item");
+      const willOpen = !item.classList.contains("open");
+      item.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.getElementById("tabsBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      state.currentDim = btn.getAttribute("data-dim");
+      renderTabs();
+      renderExampleCard();
+    });
+
+    document.getElementById("exampleCardContainer").addEventListener("click", (e) => {
+      const revealBtn = e.target.closest("#revealExampleBtn");
+      if (revealBtn) {
+        state.revealedDims[state.currentDim] = !state.revealedDims[state.currentDim];
+        renderExampleCard();
+        return;
+      }
+
+      const clozeBtn = e.target.closest("#clozeToggleBtn");
+      if (clozeBtn) {
+        state.clozeActive = !state.clozeActive;
+        renderExampleCard();
+        return;
+      }
+
+      const blank = e.target.closest(".cloze-blank");
+      if (blank) {
+        blank.classList.toggle("uncovered");
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-btn");
+      if (copyBtn) {
+        const target = copyBtn.getAttribute("data-copy-target");
+        const ex = WEEKLY_DATA[state.currentIssueIndex].examples[state.currentDim];
+        if (target === "narrative") copyText(ex.narrative);
+        else if (target === "analysis") copyText(ex.analysis);
+        else if (target === "quote") copyText(`「${ex.quote}」—— ${ex.quoteSource}`);
+        return;
+      }
+
+      const extTagBtn = e.target.closest(".ext-tag-btn");
+      if (extTagBtn) {
+        const tag = extTagBtn.getAttribute("data-tag");
+        state.activeTag = tag;
+        renderTagFilterBar();
+        renderSearchResults();
+        document.getElementById("searchResultsPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // 一段一例主體段切換與複製
+    document.getElementById("bodyParaSection").addEventListener("click", (e) => {
+      const switchBtn = e.target.closest(".para-switch-btn");
+      if (switchBtn) {
+        state.currentBodyParaDim = switchBtn.getAttribute("data-para-dim");
+        renderBodyParagraph();
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-btn");
+      if (copyBtn) {
+        const paraData = WEEKLY_DATA[state.currentIssueIndex].bodyParagraphs[state.currentBodyParaDim];
+        copyText(paraData.paragraph);
+      }
+    });
+
+    document.getElementById("quizSection").addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".quiz-opt-btn");
+      if (optBtn) {
+        const qid = optBtn.getAttribute("data-qid");
+        const optIdx = Number(optBtn.getAttribute("data-opt"));
+        const key = `${state.currentIssueIndex}-${qid}`;
+        state.quizAnswers[key] = optIdx;
+        renderQuiz();
+        return;
+      }
+
+      if (e.target.closest("#resetQuizBtn")) {
+        const issue = WEEKLY_DATA[state.currentIssueIndex];
+        issue.quiz.forEach(q => {
+          delete state.quizAnswers[`${state.currentIssueIndex}-${q.id}`];
+        });
+        renderQuiz();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
